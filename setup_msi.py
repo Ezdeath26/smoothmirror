@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import shutil
 import sys
 from pathlib import Path
 
 from cx_Freeze import Executable, setup
+from cx_Freeze.winversioninfo import VersionInfo
 
 ROOT = Path(__file__).resolve().parent
 
@@ -19,7 +21,23 @@ include_files: list[tuple[str, str]] = [
 
 scrcpy_dir = ROOT / "scrcpy"
 if scrcpy_dir.is_dir():
-    include_files.append((str(scrcpy_dir), "vendor/scrcpy"))
+    staged_scrcpy = ROOT / "build" / "staged_scrcpy"
+    if staged_scrcpy.exists():
+        shutil.rmtree(staged_scrcpy)
+    shutil.copytree(scrcpy_dir, staged_scrcpy)
+    staged_exe = staged_scrcpy / "scrcpy.exe"
+    if staged_exe.is_file():
+        VersionInfo(
+            "5.1.0",
+            internal_name="scrcpy",
+            original_filename="scrcpy.exe",
+            comments="Powered by scrcpy (Romain Vimont & Genymobile)",
+            company="Ezdeath26",
+            description="Smooth Copy (Mirror)",
+            copyright="Romain Vimont, Genymobile (scrcpy)",
+            product="Smooth Copy (Mirror)",
+        ).stamp(str(staged_exe))
+    include_files.append((str(staged_scrcpy), "vendor/scrcpy"))
 
 build_exe_options = {
     "packages": ["core", "tkinter"],
