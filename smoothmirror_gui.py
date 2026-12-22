@@ -1151,6 +1151,7 @@ class SmoothMirrorApp:
                 args,
                 env=build_clean_env(self.binaries.adb_exe),
                 cwd=str(DATA_DIR),
+                window_icon_path=APP_DIR / "assets" / "smoothmirror.ico",
             )
             self.start_btn.configure(state=tk.DISABLED)
             self.stop_btn.configure(state=tk.NORMAL)
@@ -1209,6 +1210,15 @@ class SmoothMirrorApp:
 
 def main() -> None:
     """Entry point for SmoothMirror GUI."""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                "Ezdeath26.SmoothMirror.Launcher"
+            )
+        except Exception:
+            pass
     root = tk.Tk()
     SmoothMirrorApp(root)
     root.mainloop()

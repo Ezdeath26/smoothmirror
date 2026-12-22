@@ -6,7 +6,10 @@ import re
 import subprocess
 import threading
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable, Optional
+
+from core.win32_window import brand_mirror_window_async
 
 _FPS_RE = re.compile(
     r"INFO:\s*(\d+(?:\.\d+)?)\s*fps(?:\s*\(\+(\d+)\s*frames?\s*skipped\))?",
@@ -86,7 +89,13 @@ class ScrcpyProcessRunner:
         """Return True if the scrcpy subprocess is currently alive."""
         return self._proc is not None and self._proc.poll() is None
 
-    def start(self, args: list[str], env: dict[str, str], cwd: Optional[str] = None) -> None:
+    def start(
+        self,
+        args: list[str],
+        env: dict[str, str],
+        cwd: Optional[str] = None,
+        window_icon_path: Optional[Path] = None,
+    ) -> None:
         """Launch scrcpy without shell=True and start the telemetry reader thread."""
         if self.is_running:
             raise RuntimeError("scrcpy is already running.")
@@ -111,6 +120,9 @@ class ScrcpyProcessRunner:
             daemon=True,
         )
         self._thread.start()
+
+        if window_icon_path is not None and self._proc.pid:
+            brand_mirror_window_async(self._proc.pid, window_icon_path)
 
     def stop(self, timeout: float = 3.0) -> None:
         """Gracefully terminate the running scrcpy process."""

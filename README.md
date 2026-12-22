@@ -1,3 +1,5 @@
+![SmoothMirror Banner](assets/thumbnail.png)
+
 # SmoothMirror
 
 **SmoothMirror** is an ultra-stable, zero-overhead Windows desktop launcher for **universal Android** USB screen mirroring and crash-safe `.mkv` recording at **360p, 720p, and 1080p locked to 60 FPS**.
