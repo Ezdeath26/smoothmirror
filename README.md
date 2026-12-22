@@ -107,6 +107,7 @@ powershell -ExecutionPolicy Bypass -File installer\build_installer.ps1
 
 **Ezdeath26** — [https://github.com/Ezdeath26](https://github.com/Ezdeath26)
 Repository: [https://github.com/Ezdeath26/smoothmirror](https://github.com/Ezdeath26/smoothmirror)
+Community Feedback & Device Results: [GitHub Discussions](https://github.com/Ezdeath26/smoothmirror/discussions)
 
 If SmoothMirror helps your stream or workflow, you can support the project via PayPal / Buy Me a Coffee:
 - **PayPal:** [https://paypal.me/jmaposaga22](https://paypal.me/jmaposaga22)
