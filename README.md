@@ -56,11 +56,23 @@ Hardware encoders (`(hw)`) are discovered dynamically per device via `scrcpy --l
    - Optionally check **Android Platform-Tools** in Custom Setup if you also want `fastboot.exe` and standalone Android CLI tools (unchecked by default).
 3. Launch **SmoothMirror** from the Desktop or Start Menu shortcut.
 
+> **Windows SmartScreen Note:** Because `SmoothMirror-Setup-x64.msi` is an unsigned open-source release, Windows Defender SmartScreen may show *"Windows protected your PC / Unknown publisher"*. Click **More info → Run anyway**, and verify the SHA-256 checksum on the [Releases](https://github.com/Ezdeath26/smoothmirror/releases) page if desired.
+
 ### Pure-CMD Zero-Overhead Presets
 You can also launch directly without Python or the GUI from the `presets\` folder:
 - `presets\start_360p60.bat` — 360p @ 60 FPS (`--max-size=640 --max-fps=60 --video-bit-rate=3M`)
 - `presets\start_720p60.bat` — 720p @ 60 FPS (`--max-size=1280 --max-fps=60 --video-bit-rate=8M`)
 - `presets\start_1080p60.bat` — 1080p @ 60 FPS (`--max-size=1920 --max-fps=60 --video-bit-rate=14M`)
+
+---
+
+## Streaming with TikTok Live & OBS Studio
+
+SmoothMirror works great for live-streaming mobile gameplay on **TikTok Live Studio** and **OBS Studio** (add a **Window Capture** source targeting the `SmoothMirror` window):
+
+- **Tested Setup:** **POCO X6 Pro (Android 14)** playing **Call of Duty: Mobile (CODM)** and **Mobile Legends: Bang Bang (MLBB)** at **1080p @ 60 FPS**.
+- **Why 60 FPS?** TikTok Live and OBS default to a **60 FPS cap**, so SmoothMirror's **60 FPS lock** (`--max-fps=60`) matches your stream output cleanly without wasted bandwidth or frame pacing mismatch.
+- **1080p vs 720p:** **1080p @ 60 FPS** is recommended for the clearest, sharpest stream. If your phone or PC experiences lag or frame drops, switch to **720p @ 60 FPS**—optimal settings depend on your device's hardware.
 
 ---
 
@@ -89,7 +101,11 @@ python -m unittest discover -s tests -v
 powershell -ExecutionPolicy Bypass -File installer\build_installer.ps1
 ```
 
-## Author
+## Author & Support
 
 **Ezdeath26** — [https://github.com/Ezdeath26](https://github.com/Ezdeath26)
 Repository: [https://github.com/Ezdeath26/smoothmirror](https://github.com/Ezdeath26/smoothmirror)
+
+If SmoothMirror helps your stream or workflow, you can support the project via PayPal / Buy Me a Coffee:
+- **PayPal:** [https://paypal.me/jmaposaga22](https://paypal.me/jmaposaga22)
+
