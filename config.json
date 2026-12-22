@@ -1,0 +1,20 @@
+{
+  "scrcpy_dir": "",
+  "preset": "1080p60",
+  "custom_bitrate_enabled": false,
+  "custom_bitrate_mbps": 14,
+  "codec": "h265",
+  "hwdec": "auto",
+  "video_buffer_ms": 33,
+  "render_driver": "default",
+  "keyframe_recovery": false,
+  "no_audio": false,
+  "turn_screen_off": false,
+  "stay_awake": true,
+  "power_off_on_close": false,
+  "always_on_top": false,
+  "record_mkv": false,
+  "device_encoders": {
+    "9HCAYPRKTGNB9TEQ": "c2.mtk.hevc.encoder"
+  }
+}

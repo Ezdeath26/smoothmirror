@@ -1,0 +1,131 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="SmoothMirror"
+           Manufacturer="Ezdeath26"
+           Version="1.0.0"
+           UpgradeCode="8F4A2E71-9D3C-4B8E-A12F-6C7E8B9D0A42"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of SmoothMirror is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="SmoothMirrorIcon" SourceFile="..\assets\smoothmirror.ico" />
+    <Property Id="ARPPRODUCTICON" Value="SmoothMirrorIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Ezdeath26/smoothmirror" />
+
+    <!-- Default to %SystemDrive%\SmoothMirror\ (no hardcoded C:\) with Browse support -->
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="LicenseCredits.rtf" />
+
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch SmoothMirror" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#SmoothMirrorExe]" />
+    <CustomAction Id="LaunchApplication"
+                  BinaryRef="Wix4UtilCA_X86"
+                  DllEntry="WixShellExec"
+                  Impersonate="yes" />
+
+    <ui:WixUI Id="WixUI_FeatureTree" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <Publish Dialog="ExitDialog"
+               Control="Finish"
+               Event="DoAction"
+               Value="LaunchApplication"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
+    </UI>
+
+    <StandardDirectory Id="WindowsVolume">
+      <Directory Id="INSTALLFOLDER" Name="SmoothMirror">
+        <Directory Id="AssetsFolder" Name="assets" />
+        <Directory Id="PresetsFolder" Name="presets" />
+        <Directory Id="RecordingsFolder" Name="recordings" />
+        <Directory Id="VendorFolder" Name="vendor">
+          <Directory Id="VendorScrcpyFolder" Name="scrcpy" />
+          <Directory Id="VendorPlatformToolsFolder" Name="platform-tools" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="SmoothMirror" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature"
+             Title="SmoothMirror Core &amp; Bundled scrcpy"
+             Description="SmoothMirror launcher, bundled scrcpy v5.1+ runtime, and portable 60 FPS CMD presets."
+             Level="1"
+             Absent="disallow">
+      <ComponentGroupRef Id="AppComponents" />
+      <ComponentGroupRef Id="ScrcpyComponents" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+      <ComponentRef Id="DesktopShortcutComponent" />
+      <ComponentRef Id="RecordingsDirComponent" />
+    </Feature>
+
+    <Feature Id="PlatformToolsFeature"
+             Title="Android Platform-Tools (Optional)"
+             Description="Standalone Google Android CLI tools including fastboot.exe (optional; scrcpy already bundles adb.exe)."
+             Level="1000">
+      <ComponentGroupRef Id="PlatformToolsComponents" />
+    </Feature>
+
+    <ComponentGroup Id="AppComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutableComponent" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223331">
+        <File Id="SmoothMirrorExe" Source="$(var.AppDistDir)\SmoothMirror.exe" KeyPath="yes" />
+      </Component>
+      <Files Include="$(var.AppDistDir)\**" Exclude="$(var.AppDistDir)\SmoothMirror.exe" />
+      <Component Id="ConfigComponent" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223332" NeverOverwrite="yes">
+        <File Id="ConfigJson" Source="..\config.json" KeyPath="yes" />
+      </Component>
+      <Component Id="DocsComponent" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223333">
+        <File Id="ReadmeMd" Source="..\README.md" />
+        <File Id="LicenseTxt" Source="..\LICENSE" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="AssetsComponents" Directory="AssetsFolder">
+      <Component Id="IconAssetComponent" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223334">
+        <File Id="AppIcoFile" Source="..\assets\smoothmirror.ico" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="PresetsComponents" Directory="PresetsFolder">
+      <Files Include="..\presets\*.bat" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="ScrcpyComponents" Directory="VendorScrcpyFolder">
+      <Files Include="$(var.VendorDir)\scrcpy\**" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="PlatformToolsComponents" Directory="VendorPlatformToolsFolder">
+      <Files Include="$(var.VendorDir)\platform-tools\**" />
+    </ComponentGroup>
+
+    <Component Id="RecordingsDirComponent" Directory="RecordingsFolder" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223335">
+      <CreateFolder />
+    </Component>
+
+    <Component Id="StartMenuShortcutComponent" Directory="ApplicationProgramsFolder" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223336">
+      <Shortcut Id="StartMenuShortcut"
+                Name="SmoothMirror"
+                Description="Universal USB Android Screen Mirroring Launcher"
+                Target="[#SmoothMirrorExe]"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="SmoothMirrorIcon" />
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\Ezdeath26\SmoothMirror" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcutComponent" Directory="DesktopFolder" Guid="1A2B3C4D-5E6F-4789-ABCD-111122223337">
+      <Shortcut Id="DesktopShortcut"
+                Name="SmoothMirror"
+                Description="Universal USB Android Screen Mirroring Launcher"
+                Target="[#SmoothMirrorExe]"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="SmoothMirrorIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Ezdeath26\SmoothMirror" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

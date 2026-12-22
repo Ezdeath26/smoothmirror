@@ -1,0 +1,19 @@
+# Build & Installer artifacts
+build/
+dist/
+*.msi
+*.wixpdb
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# Vendored binaries & archives (downloaded/staged by installer/build_installer.ps1)
+scrcpy/
+vendor/
+installer/vendor/
+*.zip
+
+# User captures & local runtime config overrides
+recordings/*.mkv
+recordings/*.mp4
+.write_probe
