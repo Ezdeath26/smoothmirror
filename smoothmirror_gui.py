@@ -444,11 +444,19 @@ class SmoothMirrorApp:
 
         right_hud = ttk.Frame(header)
         right_hud.pack(side=tk.RIGHT)
-        ttk.Button(right_hud, text="About / Credits", command=self._open_about).pack(
-            side=tk.RIGHT, padx=(6, 0)
+        ttk.Button(right_hud, text="About", command=self._open_about).pack(
+            side=tk.RIGHT, padx=(5, 0)
         )
-        ttk.Button(right_hud, text="Official Releases", command=self._open_releases).pack(
-            side=tk.RIGHT, padx=(6, 0)
+        ttk.Button(
+            right_hud,
+            text="Buy Me a Coffee",
+            command=lambda: webbrowser.open("https://paypal.me/jmaposaga22"),
+        ).pack(side=tk.RIGHT, padx=(5, 0))
+        ttk.Button(right_hud, text="OBS / TikTok Tips", command=self._open_streaming_tips).pack(
+            side=tk.RIGHT, padx=(5, 0)
+        )
+        ttk.Button(right_hud, text="Releases", command=self._open_releases).pack(
+            side=tk.RIGHT, padx=(5, 0)
         )
         ttk.Button(right_hud, text="Browse scrcpy...", command=self._browse_scrcpy_dir).pack(
             side=tk.RIGHT
@@ -792,10 +800,61 @@ class SmoothMirrorApp:
         text.configure(state=tk.DISABLED)
         text.pack(fill=tk.BOTH, expand=True)
 
+    def _open_streaming_tips(self) -> None:
+        win = tk.Toplevel(self.root)
+        win.title("TikTok Live & OBS Studio — Best Performance Tips")
+        win.geometry("560x380")
+        win.resizable(False, False)
+        win.configure(bg=BG_PANEL)
+        win.transient(self.root)
+        win.grab_set()
+
+        frame = tk.Frame(win, bg=BG_PANEL, padx=18, pady=16)
+        frame.pack(fill=tk.BOTH, expand=True)
+
+        tk.Label(
+            frame,
+            text="TIKTOK LIVE & OBS STUDIO // BEST PERFORMANCE TIPS",
+            bg=BG_PANEL,
+            fg=ACCENT_CYAN,
+            font=("Segoe UI", 12, "bold"),
+        ).pack(anchor=tk.W, pady=(0, 8))
+
+        tips_text = (
+            "1. CAPTURE SOURCE IN OBS / TIKTOK LIVE STUDIO\n"
+            "   - Add a 'Window Capture' source and select the 'SmoothMirror - <Device>' window.\n"
+            "   - Keep SmoothMirror on screen (do not minimize it, or Windows pauses rendering).\n\n"
+            "2. 60 FPS CAP & RESOLUTION (1080p vs 720p)\n"
+            "   - TikTok Live and OBS default to a 60 FPS cap, so SmoothMirror's 60 FPS lock\n"
+            "     matches your stream output cleanly.\n"
+            "   - 1080p @ 60 FPS (14M) gives the clearest, sharpest stream (tested on\n"
+            "     POCO X6 Pro / Android 14 with CODM & Mobile Legends at 1080p 60 FPS).\n"
+            "   - If your device or PC lags, switch to 720p @ 60 FPS (8M).\n\n"
+            "3. ZERO-STUTTER ENGINE SETTINGS\n"
+            "   - Click 'Discover Encoders' and pick a hardware (HW) encoder.\n"
+            "   - Set Video Buffer to 33 ms (or 50 ms on noisy USB ports).\n"
+            "   - Enable 'Stay Awake' and 'Turn Phone Screen Off' (if not touching phone)\n"
+            "     to reduce phone heat and FPS throttling during long streams."
+        )
+        tk.Label(
+            frame,
+            text=tips_text,
+            bg=BG_PANEL,
+            fg=TEXT_PRIMARY,
+            justify=tk.LEFT,
+            font=("Consolas", 9),
+        ).pack(anchor=tk.W, pady=(0, 14))
+
+        btns = tk.Frame(frame, bg=BG_PANEL)
+        btns.pack(fill=tk.X)
+        ttk.Button(btns, text="Close", style="Primary.TButton", command=win.destroy).pack(
+            side=tk.RIGHT
+        )
+
     def _open_about(self) -> None:
         win = tk.Toplevel(self.root)
         win.title("About SmoothMirror")
-        win.geometry("480x300")
+        win.geometry("510x320")
         win.resizable(False, False)
         win.configure(bg=BG_PANEL)
         win.transient(self.root)
@@ -821,7 +880,8 @@ class SmoothMirrorApp:
 
         credits_text = (
             "Author / Publisher: Ezdeath26\n"
-            "Repository: https://github.com/Ezdeath26/smoothmirror\n\n"
+            "Repository: https://github.com/Ezdeath26/smoothmirror\n"
+            "Support (PayPal): https://paypal.me/jmaposaga22\n\n"
             "Powered by scrcpy:\n"
             "Special thanks to Romain Vimont (rom1v) and Genymobile,\n"
             "creators of scrcpy (https://github.com/Genymobile/scrcpy),\n"
@@ -839,6 +899,12 @@ class SmoothMirrorApp:
 
         btns = tk.Frame(frame, bg=BG_PANEL)
         btns.pack(fill=tk.X)
+        ttk.Button(
+            btns,
+            text="Buy Me a Coffee (PayPal)",
+            style="Primary.TButton",
+            command=lambda: webbrowser.open("https://paypal.me/jmaposaga22"),
+        ).pack(side=tk.LEFT, padx=(0, 8))
         ttk.Button(
             btns,
             text="SmoothMirror GitHub",
