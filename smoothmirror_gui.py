@@ -803,13 +803,12 @@ class SmoothMirrorApp:
     def _open_streaming_tips(self) -> None:
         win = tk.Toplevel(self.root)
         win.title("TikTok Live & OBS Studio — Best Performance Tips")
-        win.geometry("560x380")
         win.resizable(False, False)
         win.configure(bg=BG_PANEL)
         win.transient(self.root)
         win.grab_set()
 
-        frame = tk.Frame(win, bg=BG_PANEL, padx=18, pady=16)
+        frame = tk.Frame(win, bg=BG_PANEL, padx=20, pady=16)
         frame.pack(fill=tk.BOTH, expand=True)
 
         tk.Label(
@@ -818,7 +817,8 @@ class SmoothMirrorApp:
             bg=BG_PANEL,
             fg=ACCENT_CYAN,
             font=("Segoe UI", 12, "bold"),
-        ).pack(anchor=tk.W, pady=(0, 8))
+            anchor=tk.W,
+        ).pack(anchor=tk.W, pady=(0, 10))
 
         tips_text = (
             "1. CAPTURE SOURCE IN OBS / TIKTOK LIVE STUDIO\n"
@@ -842,8 +842,9 @@ class SmoothMirrorApp:
             bg=BG_PANEL,
             fg=TEXT_PRIMARY,
             justify=tk.LEFT,
+            anchor=tk.W,
             font=("Consolas", 9),
-        ).pack(anchor=tk.W, pady=(0, 14))
+        ).pack(anchor=tk.W, fill=tk.X, pady=(0, 14))
 
         btns = tk.Frame(frame, bg=BG_PANEL)
         btns.pack(fill=tk.X)
